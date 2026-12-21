@@ -1,9 +1,13 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import { Button } from "../../components/ui";
 import "../styles/cloud.css";
+import { messages, type Language } from "../features/guest/locale";
 
 export type LoginProps = {
   busy?: boolean;
+  language?: Language;
+  onLanguage?: (value: Language) => void;
+  onGuest?: () => void;
   error?: string;
   onSubmit: (
     username: string,
@@ -12,7 +16,16 @@ export type LoginProps = {
   ) => Promise<void> | void;
 };
 
-export default function Login({ busy = false, error, onSubmit }: LoginProps) {
+export default function Login({
+  busy = false,
+  language = "ko",
+  onLanguage,
+  onGuest,
+  error,
+  onSubmit,
+}: LoginProps) {
+  const en = language === "en";
+  const t = messages[language];
   const id = useId();
   const submitting = useRef(false);
   const [username, setUsername] = useState("");
@@ -21,6 +34,10 @@ export default function Login({ busy = false, error, onSubmit }: LoginProps) {
   const [pending, setPending] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const message = error || submitError;
+  const displayedMessage =
+    message && en
+      ? "Could not sign in. Check your account details or try again."
+      : message;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -34,7 +51,9 @@ export default function Login({ busy = false, error, onSubmit }: LoginProps) {
       setSubmitError(
         cause instanceof Error
           ? cause.message
-          : "로그인하지 못했습니다. 다시 시도해 주세요.",
+          : en
+            ? "Could not sign in. Try again."
+            : "로그인하지 못했습니다. 다시 시도해 주세요.",
       );
     } finally {
       setPassword("");
@@ -44,14 +63,31 @@ export default function Login({ busy = false, error, onSubmit }: LoginProps) {
   }
 
   return (
-    <main className="cloud-login">
+    <main className="cloud-login" lang={language}>
       <div className="cloud-login-card">
         <h1 className="cloud-wordmark">
           RE<span>:</span>STUDY
         </h1>
-        <form className="cloud-form" onSubmit={submit} aria-label="로그인">
+        {onLanguage && (
+          <label className="cloud-field">
+            {t.language}
+            <select
+              value={language}
+              onChange={(e) => onLanguage(e.target.value as Language)}
+            >
+              <option value="en">English</option>
+              <option value="ko">한국어</option>
+            </select>
+          </label>
+        )}
+        {onGuest && <p>{t.loginNotice}</p>}
+        <form
+          className="cloud-form"
+          onSubmit={submit}
+          aria-label={en ? "Sign in" : "로그인"}
+        >
           <label className="cloud-field" htmlFor={`${id}-username`}>
-            <span>아이디</span>
+            <span>{en ? "Username" : "아이디"}</span>
             <input
               id={`${id}-username`}
               name="username"
@@ -66,7 +102,7 @@ export default function Login({ busy = false, error, onSubmit }: LoginProps) {
             />
           </label>
           <label className="cloud-field" htmlFor={`${id}-password`}>
-            <span>비밀번호</span>
+            <span>{en ? "Password" : "비밀번호"}</span>
             <input
               id={`${id}-password`}
               name="password"
@@ -87,11 +123,11 @@ export default function Login({ busy = false, error, onSubmit }: LoginProps) {
               onChange={(event) => setRemember(event.target.checked)}
               disabled={busy || pending}
             />
-            <span>로그인 상태 유지</span>
+            <span>{en ? "Stay signed in" : "로그인 상태 유지"}</span>
           </label>
           {message ? (
             <p id={`${id}-error`} className="cloud-feedback error" role="alert">
-              {message}
+              {displayedMessage}
             </p>
           ) : null}
           <Button
@@ -99,9 +135,14 @@ export default function Login({ busy = false, error, onSubmit }: LoginProps) {
             busy={busy || pending}
             disabled={!username.trim() || !password}
           >
-            로그인
+            {en ? "Sign in" : "로그인"}
           </Button>
         </form>
+        {onGuest && (
+          <Button variant="secondary" onClick={onGuest}>
+            {t.back}
+          </Button>
+        )}
       </div>
     </main>
   );
