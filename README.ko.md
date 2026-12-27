@@ -2,6 +2,14 @@
 
 [English README](README.md) · [웹에서 실행](https://322bono.github.io/ReStudy/)
 
+[12초 시연 영상](https://raw.githubusercontent.com/322bono/ReStudy/main/docs/demo.mp4) · [문항 영역 추출 모듈](packages/question-layout) · [오류 제보 및 제안](https://github.com/322bono/ReStudy/issues/new/choose) · [기여 방법](CONTRIBUTING.md)
+
+![직접 만든 역학 예제 PDF를 불러온 로컬 학습 화면](docs/workspace.png)
+
+처음 사용한다면 직접 만든 문제 두 개를 PDF로 저장한 뒤 글자 추출, 오답 추가, 정답 확인 순으로 진행해 보세요. 문항이 잘못 나뉘었다면 원본 대신 가상의 예시와 브라우저 이름을 제보해 주세요.
+
+직접 작성한 코드에는 [MIT 라이선스](LICENSE)가 적용됩니다. 외부 라이브러리, 글꼴, OCR 데이터는 각 원래 라이선스를 따릅니다.
+
 ## 계정 없이 사용하기
 
 기본 화면은 한국어·영어를 지원하는 로컬 학습 공간입니다. PDF 읽기, 텍스트/OCR 추출, 문항 후보 확인, 오답 기록 및 복습, JSON 내보내기를 계정 없이 이용할 수 있습니다. PDF와 오답 기록은 이 브라우저에 저장되며 사이트 데이터를 삭제하면 사라집니다. 기존 클라우드 계정은 선택적으로 로그인할 수 있으며, 클라우드 학습 공간은 현재 한국어로 제공됩니다. 로컬 기록은 클라우드로 자동 이전되지 않습니다.

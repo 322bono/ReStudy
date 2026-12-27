@@ -1,0 +1,16 @@
+{
+  "name": "restudy-question-layout",
+  "version": "1.0.0",
+  "description": "Find Korean and English exam question regions from positioned PDF or OCR text",
+  "keywords": ["pdf", "ocr", "exam", "korean", "layout"],
+  "type": "module",
+  "license": "MIT",
+  "repository": {"type":"git","url":"git+https://github.com/322bono/ReStudy.git","directory":"packages/question-layout"},
+  "exports": {".":{"types":"./dist/index.d.ts","import":"./dist/index.js"}},
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test smoke.mjs",
+    "prepack": "npm test"
+  }
+}

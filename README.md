@@ -4,6 +4,14 @@ A bilingual study workspace that turns your own PDFs into reviewable study mater
 
 **[Try RE:STUDY](https://322bono.github.io/ReStudy/)** · **[한국어 안내](README.ko.md)**
 
+[12-second demo](https://raw.githubusercontent.com/322bono/ReStudy/main/docs/demo.mp4) · [Question layout module](packages/question-layout) · [Report a problem](https://github.com/322bono/ReStudy/issues/new/choose) · [Contribute](CONTRIBUTING.md)
+
+![Local workspace showing an original mechanics worksheet](docs/workspace.png)
+
+Try a two-question worksheet of your own. Extract the text, save one question and reveal its answer in Review notes. If detection splits a question incorrectly, share an invented example and the browser you used.
+
+Original code is [MIT licensed](LICENSE). Third-party libraries, fonts and OCR data retain their own licenses.
+
 ## Start studying, no account required
 
 - Import a PDF (up to 50 MB and 500 pages) and navigate its original pages.

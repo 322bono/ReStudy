@@ -1,3 +1,4 @@
+import { questionLabel } from "../features/guest/question";
 import {
   useEffect,
   useRef,
@@ -489,11 +490,11 @@ export default function GuestWorkspace({
                         {candidates.map((c, i) => (
                           <div className="guest-candidate" key={i}>
                             <span>
-                              {c.number}. {c.text}
+                              {questionLabel(c)}
                             </span>
                             <button
                               onClick={() =>
-                                setQuestion(c.number + ". " + c.text)
+                                setQuestion(questionLabel(c))
                               }
                             >
                               {t.addCandidate}

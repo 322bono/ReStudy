@@ -1,5 +1,7 @@
 name: Verify and build RE Study
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main, codex/ai-cloud-study]
   workflow_dispatch:
@@ -24,6 +26,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm test --prefix packages/question-layout
+      - run: npm pack ./packages/question-layout
+      - uses: actions/upload-artifact@v4
+        with:
+          name: question-layout
+          path: restudy-question-layout-*.tgz
+          if-no-files-found: error
       - run: npm run typecheck
       - run: npm run build
         env:
@@ -48,3 +57,22 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release v3.1.0]')
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: question-layout
+      - name: Publish versioned release with installable module
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v3.1.0 restudy-question-layout-1.0.0.tgz --target "$GITHUB_SHA" --title "RE:STUDY 3.1.0" --notes-file docs/v3.1.0.md
